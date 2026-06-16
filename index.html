@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>F1 FAST — Race Preview MVP</title>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+  <header>
+    <div class="logo">F1<span>FAST</span></div>
+    <div>
+      <h1>F1 FAST Analytics</h1>
+      <p>Race Preview + Post Generator на исторических данных</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <div>
+        <h2>🏁 Превью перед гонкой</h2>
+        <p class="muted">Выбираешь трассу и пилотов → сервис собирает исторические факты → DeepSeek делает превью, Telegram-пост и идеи для Shorts.</p>
+      </div>
+      <div class="controls">
+        <label>Гран-при / трасса
+          <select id="raceSelect"></select>
+        </label>
+        <label>Пилот 1
+          <select id="driverA"></select>
+        </label>
+        <label>Пилот 2
+          <select id="driverB"></select>
+        </label>
+        <button id="generateBtn">Generate Race Preview</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="metric"><b id="mYears">–</b><span>лет истории</span></div>
+      <div class="metric"><b id="mWinners">–</b><span>победителей</span></div>
+      <div class="metric"><b id="mPodiums">–</b><span>подиумов</span></div>
+      <div class="metric"><b id="mAvg">–</b><span>ср. финиш пилота</span></div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <h2>📚 История трассы</h2>
+        <div id="trackHistory" class="history"></div>
+      </div>
+
+      <div class="card">
+        <h2>⚔️ Сравнение пилотов</h2>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th>Метрика</th><th id="nameA">Пилот 1</th><th id="nameB">Пилот 2</th></tr></thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🤖 DeepSeek / локальный черновик</h2>
+      <p class="muted">Если Netlify Function и DEEPSEEK_API_KEY настроены — будет настоящий ответ DeepSeek. Если нет — сработает локальный черновик.</p>
+      <pre id="aiOutput">Нажми Generate Race Preview.</pre>
+    </section>
+
+    <section class="card">
+      <h2>🧩 Что внутри MVP</h2>
+      <ul>
+        <li>Исторические данные по нескольким трассам: победители, подиумы, характер трассы.</li>
+        <li>Сравнение пилотов перед гонкой.</li>
+        <li>Генерация превью: Telegram-пост, 3 тезиса, сценарий Shorts.</li>
+        <li>Netlify Function для безопасного вызова DeepSeek API.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>F1 FAST MVP • fan analytics tool • no official affiliation</footer>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
